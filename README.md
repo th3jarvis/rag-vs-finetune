@@ -2,7 +2,7 @@
 
 A measured head-to-head: if you need a model to answer questions about your financial documents, is it better to put that knowledge into the model's **weights** (fine-tune) or into its **prompt** (RAG)? Same questions, same judge, every condition.
 
-This is the experiment behind the write-up. The retrieval pipelines it compares against come from the [rag-bake-off](https://github.com/bha6kar/rag-bake-off) study; the slice of that data this experiment needs (questions, the tuned RAG scored runs, the chunk stores) is vendored under `bakeoff/`, so this repo runs on its own.
+This is the experiment behind the write-up. The retrieval pipelines it compares against come from the [rag-bake-off](https://github.com/th3jarvis/rag-bake-off) study; the slice of that data this experiment needs (questions, the tuned RAG scored runs, the chunk stores) is vendored under `bakeoff/`, so this repo runs on its own.
 
 ## Result (17 held-out finance questions, judged by gpt-5.4-mini)
 

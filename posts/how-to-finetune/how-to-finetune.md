@@ -133,7 +133,7 @@ Look at the open model, Qwen2.5-7B, as a same-base trio. Closed-book it scores 6
 
 This is the strongest argument for everything above. I fine-tuned for the wrong thing, knowledge, gave it a real corpus, and it still lost badly. That is not an indictment of fine-tuning; it is an indictment of fine-tuning facts you could have retrieved. Fine-tune for behaviour and format, the cases in step 1, and keep retrieval for the knowledge.
 
-Two honest limits. The local fine-tune ran on Qwen2.5-7B, not gpt-5.4-mini, so the fine-tune-versus-frontier rows are not same-base; but the Qwen-7B trio above (closed-book, RAG, fine-tuned) is same-base and shows the effect cleanly. And a much larger corpus, or instruction-tuned abstention examples, might claw back some faithfulness; what it will not do is beat simply retrieving the passage, which already works. And there is no fine-tuned-Claude row because Anthropic does not offer fine-tuning of Claude, which is its own lesson: for Claude, RAG is the only knowledge lever there is. The scripts, splits, and the full per-question results live in the [rag-vs-finetune repository](https://github.com/bha6kar/rag-vs-finetune).
+Two honest limits. The local fine-tune ran on Qwen2.5-7B, not gpt-5.4-mini, so the fine-tune-versus-frontier rows are not same-base; but the Qwen-7B trio above (closed-book, RAG, fine-tuned) is same-base and shows the effect cleanly. And a much larger corpus, or instruction-tuned abstention examples, might claw back some faithfulness; what it will not do is beat simply retrieving the passage, which already works. And there is no fine-tuned-Claude row because Anthropic does not offer fine-tuning of Claude, which is its own lesson: for Claude, RAG is the only knowledge lever there is. The scripts, splits, and the full per-question results live in the [rag-vs-finetune repository](https://github.com/th3jarvis/rag-vs-finetune).
 
 ---
 
@@ -165,7 +165,7 @@ Everything here is reproducible. The full setup:
 - **Format fine-tune.** A second LoRA adapter on the same base, trained on 228 (question + context, schema JSON) pairs, then evaluated against the prompt-only model with retrieved context. Adherence is scored strictly: the raw output must parse as a bare JSON object with exactly the required keys and a valid confidence value.
 - **What is measured vs general.** Every number in the two appendices is measured on these documents. The step-by-step workflow earlier in this guide is informed by the literature and by these results, not a separate benchmark.
 
-Scripts, the train/test split, the generated corpora's build code, and the full per-question results are in the [rag-vs-finetune repository](https://github.com/bha6kar/rag-vs-finetune); the part-one bake-off is at [rag-bake-off](https://github.com/bha6kar/rag-bake-off).
+Scripts, the train/test split, the generated corpora's build code, and the full per-question results are in the [rag-vs-finetune repository](https://github.com/th3jarvis/rag-vs-finetune); the part-one bake-off is at [rag-bake-off](https://github.com/th3jarvis/rag-bake-off).
 
 ---
 
@@ -180,4 +180,4 @@ Scripts, the train/test split, the generated corpora's build code, and the full 
 
 *Part one, the ten-pipeline RAG bake-off with the full per-question breakdown, code, and judge prompts, lives in the accompanying repository. This follow-up reuses those measured numbers for the retrieval side and adds a measured fine-tuning head-to-head; the published research cited above predicted the result.*
 
-*The fine-tuning head-to-head (scripts, splits, results) is at [github.com/bha6kar/rag-vs-finetune](https://github.com/bha6kar/rag-vs-finetune); the part-one RAG bake-off is at [github.com/bha6kar/rag-bake-off](https://github.com/bha6kar/rag-bake-off). More of my work at **[thejarvis.dev](https://thejarvis.dev)**.*
+*The fine-tuning head-to-head (scripts, splits, results) is at [github.com/th3jarvis/rag-vs-finetune](https://github.com/th3jarvis/rag-vs-finetune); the part-one RAG bake-off is at [github.com/th3jarvis/rag-bake-off](https://github.com/th3jarvis/rag-bake-off). More of my work at **[thejarvis.dev](https://thejarvis.dev)**.*

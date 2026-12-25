@@ -183,7 +183,7 @@ For the fine-tuning head-to-head:
 - Conditions scored: RAG with the *same* retrieved context for three models (the tuned gpt-5.4-mini pipeline, Claude Haiku 4.5, and Qwen2.5-7B), plus gpt-5.4-mini, Claude Haiku, base Qwen, and fine-tuned Qwen all answering closed-book. Same judge, same two criteria, as the retrieval eval.
 - Claude has no fine-tuned condition because Anthropic does not offer fine-tuning of Claude.
 
-The retrieval bake-off (per-question runs, judge prompt, build and eval scripts) is at [github.com/bha6kar/rag-bake-off](https://github.com/bha6kar/rag-bake-off). The fine-tuning head-to-head (training, the seven-condition eval, the behavioural format test, and the full per-question results) is in its own repository: [github.com/bha6kar/rag-vs-finetune](https://github.com/bha6kar/rag-vs-finetune).
+The retrieval bake-off (per-question runs, judge prompt, build and eval scripts) is at [github.com/th3jarvis/rag-bake-off](https://github.com/th3jarvis/rag-bake-off). The fine-tuning head-to-head (training, the seven-condition eval, the behavioural format test, and the full per-question results) is in its own repository: [github.com/th3jarvis/rag-vs-finetune](https://github.com/th3jarvis/rag-vs-finetune).
 
 ---
 
@@ -197,4 +197,4 @@ The retrieval bake-off (per-question runs, judge prompt, build and eval scripts)
 
 *The full RAG benchmark, including all 54 questions, the ten pipelines, the per-question breakdown, the code, and the judge prompts, lives in the accompanying repository. The fine-tuning discussion is drawn from the published research cited above and is not a result from that benchmark. A follow-up, "How to fine-tune, once you have admitted RAG is doing most of the work," covers the other door in detail.*
 
-*The RAG bake-off lives at [github.com/bha6kar/rag-bake-off](https://github.com/bha6kar/rag-bake-off) and the fine-tuning head-to-head at [github.com/bha6kar/rag-vs-finetune](https://github.com/bha6kar/rag-vs-finetune). More of my work at **[thejarvis.dev](https://thejarvis.dev)**.*
+*The RAG bake-off lives at [github.com/th3jarvis/rag-bake-off](https://github.com/th3jarvis/rag-bake-off) and the fine-tuning head-to-head at [github.com/th3jarvis/rag-vs-finetune](https://github.com/th3jarvis/rag-vs-finetune). More of my work at **[thejarvis.dev](https://thejarvis.dev)**.*
