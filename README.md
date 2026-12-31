@@ -1,18 +1,67 @@
-<h1 align="center">RAG or fine-tune for financial documents?</h1>
+<div align="center">
 
-<p align="center">Knowledge in the prompt or in the weights, measured on the same 17 held-out questions with the same judge.</p>
+<h1>RAG or fine-tune for financial documents?</h1>
 
-<p align="center">
-  <a href="#result-17-held-out-finance-questions-judged-by-gpt-54-mini">Result</a> &nbsp;|&nbsp;
-  <a href="#the-behavioural-test-where-fine-tuning-was-supposed-to-win">Behavioural test</a> &nbsp;|&nbsp;
-  <a href="https://github.com/th3jarvis/rag-bake-off">Companion study</a>
+<p><b>Knowledge in the prompt or in the weights, measured on the same 17 held-out questions with the same judge across seven conditions.</b></p>
+
+<p>
+  <a href="#result-17-held-out-finance-questions-judged-by-gpt-54-mini"><img src="https://img.shields.io/badge/Result-seven%20conditions-257de0?style=for-the-badge" alt="Result: seven conditions"></a>
+  <a href="#the-behavioural-test-where-fine-tuning-was-supposed-to-win"><img src="https://img.shields.io/badge/Behavioural-test-f47230?style=for-the-badge" alt="Behavioural: test"></a>
+  <a href="posts/"><img src="https://img.shields.io/badge/Write--ups-posts-000000?style=for-the-badge&logo=medium&logoColor=white" alt="Write-ups: posts"></a>
+  <a href="https://github.com/th3jarvis/rag-bake-off"><img src="https://img.shields.io/badge/Companion-rag--bake--off-6e7781?style=for-the-badge&logo=github&logoColor=white" alt="Companion: rag-bake-off"></a>
 </p>
+
+<p>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="python: 3.11+"></a>
+  <a href="#what-it-does"><img src="https://img.shields.io/badge/open%20model-Qwen2.5--7B-f47230?style=flat-square" alt="open model: Qwen2.5-7B"></a>
+  <a href="#what-it-does"><img src="https://img.shields.io/badge/judge-gpt--5.4--mini-6e7781?style=flat-square" alt="judge: gpt-5.4-mini"></a>
+  <a href="https://docs.astral.sh/uv/"><img src="https://img.shields.io/badge/deps-uv-DE5FE9?style=flat-square&logo=uv&logoColor=white" alt="deps: uv"></a>
+</p>
+
+</div>
 
 <p align="center"><img src="assets/banner.png" width="100%" alt="rag-vs-finetune banner"></p>
 
 A measured head-to-head: if you need a model to answer questions about your financial documents, is it better to put that knowledge into the model's **weights** (fine-tune) or into its **prompt** (RAG)? Same questions, same judge, every condition.
 
 This is the experiment behind the write-up. The retrieval pipelines it compares against come from the [rag-bake-off](https://github.com/th3jarvis/rag-bake-off) study; the slice of that data this experiment needs (questions, the tuned RAG scored runs, the chunk stores) is vendored under `bakeoff/`, so this repo runs on its own.
+
+- **RAG lifted every model on the same context.** gpt-5.4-mini 41% to 94%, Claude Haiku 4.5 12% to 88%, Qwen2.5-7B 6% to 65%.
+- **Fine-tuning could not close the gap.** Qwen2.5-7B trained closed-book on 513 question/answer pairs from the same chunks reached 24%, and its faithfulness fell from 88% to 29%.
+- **The behavioural win did not appear either.** A prompt alone gave 100% strict-JSON adherence; fine-tuning for the schema lowered it to 94%.
+- **One judge, one question set.** All seven conditions answer the same 17 held-out questions, graded by gpt-5.4-mini on correctness and faithfulness.
+- **The lesson:** fine-tune for behaviour and format, retrieve for what the model needs to know, and prove a prompt fails before you train.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Bake-off chunks<br>and questions"]:::data --> B["Retrieve<br>tuned RAG context"]:::train
+    B --> C["gpt-5.4-mini, Claude Haiku 4.5<br>Qwen2.5-7B, with context"]:::train
+    A --> D["513 synthetic<br>question/answer pairs"]:::data
+    D --> E["LoRA fine-tune<br>Qwen2.5-7B"]:::train
+    E --> F["Closed-book answers"]:::train
+    A --> G["Closed-book<br>base models"]:::train
+    C --> H["gpt-5.4-mini judge<br>correct, faithful"]:::score
+    F --> H
+    G --> H
+    classDef data fill:#e8f1fd,stroke:#257de0,color:#0b1020
+    classDef train fill:#fff1e8,stroke:#f47230,color:#0b1020
+    classDef azure fill:#0078d4,stroke:#004e8c,color:#ffffff
+    classDef score fill:#e9f8ef,stroke:#2ea043,color:#0b1020
+```
+
+<p align="center"><em>Three ways to get the knowledge to the model, scored on the same 17 held-out questions.</em></p>
+
+## Contents
+
+- [Architecture](#architecture)
+- [Result (17 held-out finance questions, judged by gpt-5.4-mini)](#result-17-held-out-finance-questions-judged-by-gpt-54-mini)
+- [The behavioural test (where fine-tuning was supposed to win)](#the-behavioural-test-where-fine-tuning-was-supposed-to-win)
+- [What it does](#what-it-does)
+- [Files](#files)
+- [Run order](#run-order)
+- [Citation](#citation)
 
 ## Result (17 held-out finance questions, judged by gpt-5.4-mini)
 
@@ -78,3 +127,16 @@ uv run python make_report.py
 ```
 
 Hosted calls expect Azure OpenAI (`AZURE_OPENAI_ENDPOINT`/`AZURE_OPENAI_API_KEY`, deployment `gpt-5.4-mini`) and an OpenRouter key at `~/.secrets/openrouter_api_key`. The local fine-tune needs Apple Silicon (MLX).
+
+## Citation
+
+If this work is useful to you, please cite the repository:
+
+```bibtex
+@misc{saikia2026_rag_vs_finetune,
+  author       = {Bhaskar Saikia},
+  title        = {RAG or fine-tune for financial documents?},
+  year         = {2026},
+  howpublished = {\url{https://github.com/th3jarvis/rag-vs-finetune}}
+}
+```
