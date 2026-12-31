@@ -1,4 +1,14 @@
-# rag-vs-finetune
+<h1 align="center">RAG or fine-tune for financial documents?</h1>
+
+<p align="center">Knowledge in the prompt or in the weights, measured on the same 17 held-out questions with the same judge.</p>
+
+<p align="center">
+  <a href="#result-17-held-out-finance-questions-judged-by-gpt-54-mini">Result</a> &nbsp;|&nbsp;
+  <a href="#the-behavioural-test-where-fine-tuning-was-supposed-to-win">Behavioural test</a> &nbsp;|&nbsp;
+  <a href="https://github.com/th3jarvis/rag-bake-off">Companion study</a>
+</p>
+
+<p align="center"><img src="assets/banner.png" width="100%" alt="rag-vs-finetune banner"></p>
 
 A measured head-to-head: if you need a model to answer questions about your financial documents, is it better to put that knowledge into the model's **weights** (fine-tune) or into its **prompt** (RAG)? Same questions, same judge, every condition.
 
